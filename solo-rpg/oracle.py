@@ -7,7 +7,7 @@ class Personagem:
 
 
 def yes_or_no():
-    d6 = {
+    yes_or_no = {
         1 : "No, and...",
         2 : "No",
         3 : "No, but...",
@@ -15,11 +15,23 @@ def yes_or_no():
         5 : "Yes",
         6 : "Yes, and..."
         }
-    roll_d6 = int(input("Which value did you get?"))
-    print("Oracle answers:\n", d6[roll_d6])
+    while True:
+        try:
+            a_yes_or_no = int(input("\nRoll your D6 and enter the result: "))
+            print("\nOracle answers:\n\n", yes_or_no[a_yes_or_no])
+            break
+        except ValueError:    
+            print("Invalid input. Try again")
+    
+        except KeyError:
+            print("Invalid number input. Try again")
+
+        
+    
+ 
 
 def encounters():
-    d20 = {
+    encounters = {
         1: "a hostile paranormal creature",
         2: "a hostile human",
         3: "Someone is following you",
@@ -41,10 +53,10 @@ def encounters():
         19: "an important clue",
         20: "Nothing unusual happens"
     }
-    roll_d20 = int(input("Roll your D20 and enter the result: "))
-    print("Oracle answers:\n", d20[roll_d20])
+    a_encounters = int(input("Roll your d20 and enter the result: "))
+    print("\nOracle answers:\n", encounters[a_encounters])
 
-def locations():
+def locations_and_conditions():
     locations = {
         1: "an abandoned house",
         2: "a small rural village",
@@ -72,43 +84,40 @@ def locations():
         24: "a hidden ritual site"
     } 
 
-    locations_answers = int(input("Roll your D24 and enter the result: "))
-    print("Oracle answers:\n You found ", locations[locations_answers])
-
-def locations_conditions():
     locations_con = {
-    1: "Recently abandoned",
-    2: "Occupied",
-    3: "Damaged",
-    4: "Well preserved",
-    5: "Partially destroyed",
-    6: "Suspiciously clean",
-    7: "Under surveillance",
-    8: "Paranormally altered"
-    }
-
-    locations_con_answers = int(input("Roll your D28 and enter the result: "))
-    print("Oracle anwers it is:\n  ", locations_con[locations_con_answers])
-
+            1: "Recently abandoned",
+            2: "Occupied",
+            3: "Damaged",
+            4: "Well preserved",
+            5: "Partially destroyed",
+            6: "Suspiciously clean",
+            7: "Under surveillance",
+            8: "Paranormally altered"
+        }
+    
+    a_locations = int(input("First roll your D24 to know your location:"))   
+    a_locations_con = int(input("\n Now roll your D8 to know its condition "))
+    print("\nOracle anwers: ", locations[a_locations], " ", locations_con[a_locations_con])
+      
 
 
 while True:
-    acao_user = int(input('''Oracle: What do you wanna know?
+    acao_user = int(input('''\nOracle: What do you wanna know?
             1 = yes or no
-            2 = locations
-            3 = location conditions
-            4 = encounters
-            5 = exit the oracle   
+            2 = locations and its conditions
+            3 = encounters
+            4 = exit
+
+            Type here your answer:
     '''))
 
     if  acao_user == 1:
         yes_or_no()
     elif acao_user == 2:
-        locations()
+        locations_and_conditions()
     elif acao_user == 3:
-        locations_conditions()
-    elif acao_user == 4:
         encounters()
-    elif acao_user == 5:
+    elif acao_user == 4:
         break
+
     
