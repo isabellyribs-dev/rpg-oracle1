@@ -5,119 +5,68 @@ class Personagem:
         self.pe = 10
         self.nivel = 0
 
+from tables import yes_or_no_table
+from tables import encounters_table
+from tables import locations_conditions_table
+from tables import locations_table
+from tables import mensagens
 
-def yes_or_no():
-    yes_or_no = {
-        1 : "No, and...",
-        2 : "No",
-        3 : "No, but...",
-        4 : "Yes, but...",
-        5 : "Yes",
-        6 : "Yes, and..."
-        }
+from npc import npc_personality_table
+from npc import npc_motivation_noun_table
+from npc import npc_motivation_verb_table
+from npc import npc_occupation_table
+
+    
+def oracle(table, message):
     while True:
-        try:
-            a_yes_or_no = int(input("\nRoll your D6 and enter the result: "))
-            print("\nOracle answers:\n\n", yes_or_no[a_yes_or_no])
-            break
-        except ValueError:    
-            print("Invalid input. Try again")
-    
-        except KeyError:
-            print("Invalid number input. Try again")
-
+            try:
+                roll = int(input(message))
+                return table[roll]
+            except ValueError:    
+                print("Invalid input. Try again")
         
+            except KeyError:
+                print("Invalid number input. Try again")
     
- 
-
-def encounters():
-    encounters = {
-        1: "a hostile paranormal creature",
-        2: "a hostile human",
-        3: "Someone is following you",
-        4: "a ritual in progress",
-        5: "an injured or frightened survivor",
-        6: "a suspicious stranger",
-        7: "a potential ally",
-        8: "an uncooperative witness",
-        9: "an unusual animal",
-        10: "an unexplained disappearance",
-        11: "a disturbing discovery",
-        12: "Traces of paranormal activity",
-        13: "an abandoned personal belonging",
-        14: "a mysterious sound or voice",
-        15: "an environmental hazard",
-        16: "a sudden equipment malfunction",
-        17: "an unexpected message",
-        18: "Someone asking for help",
-        19: "an important clue",
-        20: "Nothing unusual happens"
-    }
-    a_encounters = int(input("Roll your d20 and enter the result: "))
-    print("\nOracle answers:\n", encounters[a_encounters])
-
-def locations_and_conditions():
-    locations = {
-        1: "an abandoned house",
-        2: "a small rural village",
-        3: "an isolated farm",
-        4: "a dense forest",
-        5: "an underground tunnel",
-        6: "an abandoned hospital",
-        7: "a cemetery",
-        8: "a church or chapel",
-        9: "a police station",
-        10: "a library or archive",
-        11: "a school",
-        12: "a hotel or roadside motel",
-        13: "a Research laboratory",
-        14: "an abandoned factory",
-        15: "a lake or riverside",
-        16: "a cave",
-        17: "a remote cabin",
-        18: "a gas station",
-        19: "a warehouse",
-        20: "a private residence",
-        21: "a bar or restaurant",
-        22: "an old mansion",
-        23: "an abandoned mine",
-        24: "a hidden ritual site"
-    } 
-
-    locations_con = {
-            1: "Recently abandoned",
-            2: "Occupied",
-            3: "Damaged",
-            4: "Well preserved",
-            5: "Partially destroyed",
-            6: "Suspiciously clean",
-            7: "Under surveillance",
-            8: "Paranormally altered"
-        }
-    
-    a_locations = int(input("First roll your D24 to know your location:"))   
-    a_locations_con = int(input("\n Now roll your D8 to know its condition "))
-    print("\nOracle anwers: ", locations[a_locations], " ", locations_con[a_locations_con])
-      
+  
 
 
-while True:
-    acao_user = int(input('''\nOracle: What do you wanna know?
-            1 = yes or no
-            2 = locations and its conditions
-            3 = encounters
-            4 = exit
+while True:  
+    try:
+        acao_user = int(input("\nOracle: What do you wanna know?\n1 = yes or no\n2 = locations and its conditions\n3 = encounters\n4 = npc\n0 = exit\n"))
+        
+        if  acao_user == 1:
+            answer = oracle(yes_or_no_table, mensagens[6])
+            print(answer)
+        elif acao_user == 2:
+            place = oracle(locations_table, mensagens[24])
+            condition = oracle(locations_conditions_table, mensagens[8])
+            print(f"\nYou found {place}. It appears to be {condition.lower()}")
+        elif acao_user == 3:
+            encounter = oracle(encounters_table,mensagens[20])
+            print(f"\nYou encoutered {encounter}")
 
-            Type here your answer:
-    '''))
+        elif acao_user == 4:
+            motivations = []
+            name = input("\nWhat is their name? ")
+            npc_ocupation = oracle(npc_occupation_table,"\nOccupation - Roll your D100: ")
+            npc_personality = oracle(npc_personality_table,"\nPersonality - Roll your D100: ")
+            npc_level = int(input("\nHow detailed is this npc?\n1.Minor\n2.Relevant\n3.Major "))
 
-    if  acao_user == 1:
-        yes_or_no()
-    elif acao_user == 2:
-        locations_and_conditions()
-    elif acao_user == 3:
-        encounters()
-    elif acao_user == 4:
-        break
+            for i in range(npc_level):            
+                npc_m_noun = oracle(npc_motivation_noun_table,"\nMotivation Subject- Roll your D100: ")
+                npc_m_verb = oracle(npc_motivation_verb_table,"\nMotivation Action - Roll your D100: ")
+                motivation = f"{npc_m_verb} {npc_m_noun}"
+                motivations.append(motivation)
+            print(f"\nYou met {name}. They are a {npc_personality.lower()} {npc_ocupation.lower()}. Their motivation is: ", ", ".join(motivations).lower())
+     
+            
+        elif acao_user == 0:
+            break
+        else:
+            print("Invalid menu option. Try again.")
 
-    
+    except ValueError:
+        print("Invalid input. Enter a number.")
+
+
