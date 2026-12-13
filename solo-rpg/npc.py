@@ -413,3 +413,103 @@ npc_motivation_noun_table = {
     99: "The element of Fear",
     100: "An incomprehensible presence"
 }
+
+class NPC :
+    def __init__(self,name,personality, occupation, motivation):
+        self.name = name
+        self.personality = personality
+        self.occupation = occupation
+        self.motivation = motivation
+
+        npc_database.append(self)
+        
+
+    def show_profile(self):
+        print(f"\nNpc information:\n This is {self.name}. They are some {self.personality} {self.occupation}. Their motives are: ", ", ".join(self.motivation))
+
+
+def find_npc():
+    wanted_npc = input("Who would you like to find?")
+
+    for npc in npc_database:
+        if npc.name.lower().strip() == wanted_npc.lower().strip():
+            return npc
+
+    return None
+
+def search_npc():
+
+    npc  = find_npc()
+    if npc is not None:
+        npc.show_profile()
+    else: 
+        print("NPC not found")
+           
+ 
+                
+def remove_npc():
+    npc =  find_npc()
+
+    if npc is not None:
+        npc_database.remove(npc)
+    else:
+        print("Npc not found")
+
+
+def edit_npc():
+
+    npc = find_npc()
+
+    if npc is None:
+        print("NPC not found")
+        return
+
+    while True:
+        try:  
+                changed_attribute = int(input("\nWhich attribute would you like to cahnge?\n1. Change name\n2.Change personality\n3. Change occupation\n4. Add motivation\n5. Remove motivation\n0. Cancel"))
+                if changed_attribute == 1:
+                            npc.name = input('Insert new name')
+                            print(f"\nName changed to {npc.name}")
+                        
+
+                elif changed_attribute == 2:
+                        npc.personality = input('Insert new personality')
+                        print(f"\nPersonality changed to {npc.personality}")
+                        
+
+                elif changed_attribute == 3:
+                        npc.occupation = input('Insert new occupation')
+                        print(f"\nOccupation changed to {npc.occupation}")
+                        
+
+                elif changed_attribute == 4:
+                        new_motivation = input('Insert new motvation')
+                        npc.motivation.append(new_motivation)
+                        print(f"\nNew motvation added. Their motivations now are:", ", ".join(npc.motivation))
+                        
+
+                elif changed_attribute == 5:
+                        npc.show_profile()
+                        remove_motivation = input('\nWhich motivation would you like to remove?\n')
+                        if remove_motivation in npc.motivation:
+                            npc.motivation.remove(remove_motivation)
+                            print(f"\nOld motvation removed. Their motivations now are:", ", ".join(npc.motivation))
+                        else:
+                            print("Motivation not found")
+
+                if changed_attribute == 0:
+                        break
+        except ValueError:
+             print("Input invalid. Enter a number")
+                  
+def show_all_npc():
+     for npc in npc_database:
+          npc.show_profile() 
+
+npc_database = []
+
+
+
+
+
+        
